@@ -16,7 +16,7 @@ export default function HomeAnimations() {
 
       gsap
         .timeline({ defaults: { ease, duration: 0.8 } })
-        .from(".gsap-header", { y: -16, autoAlpha: 0, duration: 0.7 })
+        .from(".gsap-header", { autoAlpha: 0, duration: 0.7, clearProps: "opacity,visibility" })
         .from(".gsap-hero-split", { autoAlpha: 0, duration: 0.9 }, "-=0.35")
         .from(".gsap-hero-title", { y: 24, autoAlpha: 0, duration: 0.9 }, "-=0.55")
         .from(

@@ -1,6 +1,5 @@
 ﻿type Preview = {
   label: string;
-  eyebrow: string;
   url: string;
   domain: string;
   title: string;
@@ -13,7 +12,6 @@
 const previews: Preview[] = [
   {
     label: "Website",
-    eyebrow: "Share the site",
     url: "https://a9labs.com",
     domain: "a9labs.com",
     title: "A9Labs — Engineering Intelligent Systems",
@@ -26,7 +24,6 @@ const previews: Preview[] = [
   },
   {
     label: "Article",
-    eyebrow: "Share an article",
     url: "https://a9labs.com/insights/designing-autonomous-systems",
     domain: "a9labs.com/insights",
     title: "Designing Autonomous Systems for the Real World",
@@ -41,38 +38,32 @@ const previews: Preview[] = [
 
 function PreviewCard({ preview }: { preview: Preview }) {
   return (
-    <div className="share-preview-item gsap-share-card">
-      <p className="share-preview-label">
-        <span className="share-preview-label-dot" aria-hidden="true"></span>
-        {preview.eyebrow}
-      </p>
-      <a
-        href={preview.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="preview-card"
-        aria-label={`${preview.label}: ${preview.title}`}
-      >
-        <div className="preview-card-image-wrap">
-          <img src={preview.image} alt={preview.imageAlt} className="preview-card-image" loading="lazy" />
+    <a
+      href={preview.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="preview-card gsap-share-card"
+      aria-label={`${preview.label}: ${preview.title}`}
+    >
+      <div className="preview-card-image-wrap">
+        <img src={preview.image} alt={preview.imageAlt} className="preview-card-image" loading="lazy" />
+      </div>
+      <div className="preview-card-content">
+        <div className="preview-card-source">
+          <span className="preview-card-favicon" aria-hidden="true">A9</span>
+          <span className="preview-card-domain">{preview.domain}</span>
         </div>
-        <div className="preview-card-content">
-          <div className="preview-card-source">
-            <span className="preview-card-favicon" aria-hidden="true">A9</span>
-            <span className="preview-card-domain">{preview.domain}</span>
-          </div>
-          <h3 className="preview-card-title">{preview.title}</h3>
-          <p className="preview-card-description">{preview.description}</p>
-          <div className="preview-card-meta">
-            <span className="preview-card-action">
-              {preview.action}
-              <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </span>
-            <span className="preview-card-url" aria-hidden="true">{preview.url.replace("https://", "")}</span>
-          </div>
+        <h3 className="preview-card-title">{preview.title}</h3>
+        <p className="preview-card-description">{preview.description}</p>
+        <div className="preview-card-meta">
+          <span className="preview-card-action">
+            {preview.action}
+            <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </span>
+          <span className="preview-card-url" aria-hidden="true">{preview.url.replace("https://", "")}</span>
         </div>
-      </a>
-    </div>
+      </div>
+    </a>
   );
 }
 

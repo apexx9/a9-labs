@@ -1001,33 +1001,14 @@ img {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px;
-}
-
-.share-preview-item {
-  min-width: 0;
-}
-
-.share-preview-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  color: #777;
-  margin-bottom: 14px;
-  letter-spacing: 0.01em;
-}
-
-.share-preview-label-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--primary-orange);
-  flex-shrink: 0;
+  align-items: stretch;
 }
 
 .preview-card {
   background-color: #ffffff;
   width: 100%;
+  min-width: 0;
+  height: 100%;
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid #e6e6e6;
@@ -1087,7 +1068,8 @@ img {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  min-height: 190px;
+  min-height: 200px;
+  flex: 1;
 }
 
 .preview-card-source {
